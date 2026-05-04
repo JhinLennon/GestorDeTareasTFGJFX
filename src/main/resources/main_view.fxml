@@ -1,123 +1,138 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<?import javafx.scene.shape.Circle?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.shape.*?>
 <?import javafx.geometry.*?>
 
-<BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="org.gestordetareas.MainController"
-            stylesheets="@style.css"
-            prefWidth="1100" prefHeight="700">
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.gestordetareas.controllers.MainController"
+      prefWidth="1100" prefHeight="700">
 
-    <!-- PANEL LATERAL FIJO -->
-    <left>
-        <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="240" spacing="0">
+    <!-- BARRA DE TÍTULO PERSONALIZADA -->
+    <HBox fx:id="titleBar" styleClass="title-bar" alignment="CENTER_LEFT"
+          onMousePressed="#onTitleBarPressed" onMouseDragged="#onTitleBarDragged">
+        <padding><Insets top="0" bottom="0" left="16" right="8"/></padding>
 
-            <!-- PERFIL -->
-            <VBox styleClass="sidebar-profile" spacing="6" alignment="CENTER">
-                <padding><Insets top="24" bottom="16" left="16" right="16"/></padding>
+        <Label text="Gestor de Tareas" styleClass="title-bar-text"
+               HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
 
-                <StackPane>
-                    <Circle fx:id="avatarCircle" radius="36" styleClass="avatar-circle"/>
-                    <Label fx:id="avatarInitials" text="US" styleClass="avatar-initials"/>
-                </StackPane>
+        <!-- Botón actualizar -->
+        <Button fx:id="btnRefresh" text="↻" styleClass="title-bar-btn"
+                onAction="#onRefresh" focusTraversable="false"/>
 
-                <Label fx:id="lblUsername" text="Usuario" styleClass="profile-name"/>
-                <Hyperlink fx:id="linkVerPerfil" text="Ver perfil →" styleClass="profile-link"/>
-            </VBox>
-
-            <Separator styleClass="sidebar-separator"/>
-
-            <!-- FILTROS -->
-            <VBox spacing="4" styleClass="sidebar-section">
-                <padding><Insets top="12" bottom="8" left="12" right="12"/></padding>
-
-                <Label text="FILTROS" styleClass="sidebar-section-title"/>
-
-                <Button fx:id="btnTodas" text="📋  Todas"
-                        styleClass="sidebar-btn,sidebar-btn-active"
-                        maxWidth="Infinity" onAction="#onFiltroTodas"/>
-                <Button fx:id="btnPendientes" text="⏳  No completadas"
-                        styleClass="sidebar-btn"
-                        maxWidth="Infinity" onAction="#onFiltroPendientes"/>
-                <Button fx:id="btnCompletadas" text="✅  Completadas"
-                        styleClass="sidebar-btn"
-                        maxWidth="Infinity" onAction="#onFiltroCompletadas"/>
-            </VBox>
-
-            <Separator styleClass="sidebar-separator"/>
-
-            <!-- CATEGORÍAS -->
-            <VBox spacing="4" styleClass="sidebar-section" VBox.vgrow="ALWAYS">
-                <padding><Insets top="12" bottom="8" left="12" right="12"/></padding>
-
-                <Label text="CATEGORÍAS" styleClass="sidebar-section-title"/>
-
-                <ListView fx:id="listCategorias" styleClass="categoria-list"
-                          VBox.vgrow="ALWAYS"/>
-            </VBox>
-
-            <Separator styleClass="sidebar-separator"/>
-
-            <!-- ACCIONES FONDO -->
-            <VBox spacing="4" styleClass="sidebar-section">
-                <padding><Insets top="8" bottom="16" left="12" right="12"/></padding>
-
-                <Button text="⚙️  Configuración"
-                        styleClass="sidebar-btn"
-                        maxWidth="Infinity" onAction="#onConfiguracion"/>
-                <Button fx:id="btnLogout" text="⎋  Cerrar sesión"
-                        styleClass="sidebar-btn,sidebar-btn-danger"
-                        maxWidth="Infinity" onAction="#onLogout"/>
-            </VBox>
-        </VBox>
-    </left>
+        <!-- Controles ventana -->
+        <Button fx:id="btnMinimize" text="—" styleClass="title-bar-btn"
+                onAction="#onMinimize" focusTraversable="false"/>
+        <Button fx:id="btnMaximize" text="□" styleClass="title-bar-btn"
+                onAction="#onMaximize" focusTraversable="false"/>
+        <Button fx:id="btnClose" text="✕" styleClass="title-bar-btn,title-bar-btn-close"
+                onAction="#onClose" focusTraversable="false"/>
+    </HBox>
 
     <!-- CONTENIDO PRINCIPAL -->
-    <center>
-        <VBox styleClass="main-content" spacing="0">
+    <BorderPane VBox.vgrow="ALWAYS">
 
-            <!-- HEADER -->
-            <HBox styleClass="main-header" alignment="CENTER_LEFT" spacing="12">
-                <padding><Insets top="16" bottom="16" left="24" right="24"/></padding>
+        <!-- PANEL LATERAL FIJO -->
+        <left>
+            <VBox fx:id="sidebar" styleClass="sidebar" prefWidth="240" spacing="0">
 
-                <Label fx:id="lblTituloSeccion" text="Mis Tareas"
-                       styleClass="main-title" HBox.hgrow="ALWAYS"/>
+                <!-- PERFIL -->
+                <VBox styleClass="sidebar-profile" spacing="6" alignment="CENTER">
+                    <padding><Insets top="20" bottom="16" left="16" right="16"/></padding>
 
-                <TextField fx:id="searchField" promptText="🔍  Buscar tarea..."
-                           styleClass="search-field" prefWidth="260"
-                           onKeyReleased="#onBuscar"/>
+                    <StackPane>
+                        <Circle fx:id="avatarCircle" radius="36" styleClass="avatar-circle"/>
+                        <Label fx:id="avatarInitials" text="US" styleClass="avatar-initials"/>
+                    </StackPane>
 
-                <Button text="+ Nueva Tarea" styleClass="btn-primary"
-                        onAction="#onNuevaTarea"/>
-            </HBox>
+                    <Label fx:id="lblUsername" text="Usuario" styleClass="profile-name"/>
+                    <Hyperlink fx:id="linkVerPerfil" text="Ver perfil →"
+                               styleClass="profile-link" onAction="#onVerPerfil"/>
+                </VBox>
 
-            <!-- TABLA DE TAREAS -->
-            <TableView fx:id="tablaTareas" styleClass="task-table"
-                       VBox.vgrow="ALWAYS">
-                <placeholder>
-                    <Label text="No hay tareas" style="-fx-text-fill: #6B7280; -fx-font-size: 14px;"/>
-                </placeholder>
-                <columns>
-                    <TableColumn fx:id="colEstado" text="" prefWidth="50"/>
-                    <TableColumn fx:id="colTitulo" text="Tarea" prefWidth="280"/>
-                    <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="140"/>
-                    <TableColumn fx:id="colFecha" text="Fecha límite" prefWidth="130"/>
-                    <TableColumn fx:id="colDescripcion" text="Descripción" prefWidth="200"/>
-                    <TableColumn fx:id="colAcciones" text="Acciones" prefWidth="120"/>
-                </columns>
-            </TableView>
-            <!-- BARRA DE ESTADO -->
-            <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="16">
-                <padding><Insets top="8" bottom="8" left="24" right="24"/></padding>
-                <Label fx:id="lblTotal" text="0 tareas" styleClass="status-label"/>
-                <Label text="·" styleClass="status-separator"/>
-                <Label fx:id="lblPendientes" text="0 pendientes" styleClass="status-label"/>
-                <Label text="·" styleClass="status-separator"/>
-                <Label fx:id="lblCompletadas" text="0 completadas" styleClass="status-label"/>
-            </HBox>
-        </VBox>
-    </center>
-</BorderPane>
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- FILTROS -->
+                <VBox spacing="4" styleClass="sidebar-section">
+                    <padding><Insets top="12" bottom="8" left="12" right="12"/></padding>
+                    <Label text="FILTROS" styleClass="sidebar-section-title"/>
+                    <Button fx:id="btnTodas" text="📋  Todas"
+                            styleClass="sidebar-btn,sidebar-btn-active"
+                            maxWidth="Infinity" onAction="#onFiltroTodas"/>
+                    <Button fx:id="btnPendientes" text="⏳  No completadas"
+                            styleClass="sidebar-btn"
+                            maxWidth="Infinity" onAction="#onFiltroPendientes"/>
+                    <Button fx:id="btnCompletadas" text="✅  Completadas"
+                            styleClass="sidebar-btn"
+                            maxWidth="Infinity" onAction="#onFiltroCompletadas"/>
+                </VBox>
+
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- CATEGORÍAS -->
+                <VBox spacing="4" styleClass="sidebar-section" VBox.vgrow="ALWAYS">
+                    <padding><Insets top="12" bottom="4" left="12" right="12"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="4">
+                        <Label text="CATEGORÍAS" styleClass="sidebar-section-title"
+                               HBox.hgrow="ALWAYS"/>
+                        <Button text="+" styleClass="sidebar-btn-add"
+                                onAction="#onNuevaCategoria" focusTraversable="false"/>
+                    </HBox>
+
+                    <ListView fx:id="listCategorias" styleClass="categoria-list"
+                              VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <Separator styleClass="sidebar-separator"/>
+
+                <!-- FONDO -->
+                <VBox spacing="4" styleClass="sidebar-section">
+                    <padding><Insets top="8" bottom="16" left="12" right="12"/></padding>
+                    <Button text="⚙️  Configuración" styleClass="sidebar-btn"
+                            maxWidth="Infinity" onAction="#onConfiguracion"/>
+                    <Button fx:id="btnLogout" text="⎋  Cerrar sesión"
+                            styleClass="sidebar-btn,sidebar-btn-danger"
+                            maxWidth="Infinity" onAction="#onLogout"/>
+                </VBox>
+            </VBox>
+        </left>
+
+        <!-- CONTENIDO -->
+        <center>
+            <VBox styleClass="main-content" spacing="0">
+
+                <!-- HEADER -->
+                <HBox styleClass="main-header" alignment="CENTER_LEFT" spacing="12">
+                    <padding><Insets top="14" bottom="14" left="24" right="24"/></padding>
+                    <Label fx:id="lblTituloSeccion" text="Mis Tareas"
+                           styleClass="main-title" HBox.hgrow="ALWAYS"/>
+                    <TextField fx:id="searchField" promptText="🔍  Buscar tarea..."
+                               styleClass="search-field" prefWidth="260"
+                               onKeyReleased="#onBuscar"/>
+                    <Button text="+ Nueva Tarea" styleClass="btn-primary"
+                            onAction="#onNuevaTarea"/>
+                </HBox>
+
+                <ScrollPane fitToWidth="true" fitToHeight="false"
+                            VBox.vgrow="ALWAYS"
+                            styleClass="task-scroll"
+                            hbarPolicy="NEVER">
+                    <ListView fx:id="listaTareas"
+                              styleClass="task-list"
+                              VBox.vgrow="ALWAYS"/>
+                </ScrollPane>
+
+                <!-- STATUS BAR -->
+                <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="16">
+                    <padding><Insets top="8" bottom="8" left="24" right="24"/></padding>
+                    <Label fx:id="lblTotal"       text="0 tareas"      styleClass="status-label"/>
+                    <Label text="·" styleClass="status-separator"/>
+                    <Label fx:id="lblPendientes"  text="0 pendientes"  styleClass="status-label"/>
+                    <Label text="·" styleClass="status-separator"/>
+                    <Label fx:id="lblCompletadas" text="0 completadas" styleClass="status-label"/>
+                </HBox>
+            </VBox>
+        </center>
+    </BorderPane>
+</VBox>

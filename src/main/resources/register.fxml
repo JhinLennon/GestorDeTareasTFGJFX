@@ -4,7 +4,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns:fx="http://javafx.com/fxml">
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.gestordetareas.controllers.RegisterController">
 
     <SplitPane fx:id="rootPane"
                dividerPositions="0.5"
@@ -16,178 +17,133 @@
                AnchorPane.rightAnchor="0">
 
         <!-- PANEL IZQUIERDO -->
-        <VBox alignment="CENTER"
-              spacing="30"
+        <VBox alignment="CENTER" spacing="30"
               style="-fx-background-color: #1E1E1E;">
+            <padding><Insets top="60" right="60" bottom="60" left="60"/></padding>
 
-            <padding>
-                <Insets top="60" right="60" bottom="60" left="60"/>
-            </padding>
-
-            <StackPane prefWidth="160"
-                       prefHeight="160"
-                       maxWidth="160"
-                       maxHeight="160"
+            <StackPane prefWidth="160" prefHeight="160"
+                       maxWidth="160" maxHeight="160"
                        style="-fx-background-color: #2A2A2A; -fx-background-radius: 15;">
                 <Label text="LOGO"
                        style="-fx-text-fill: #AAAAAA; -fx-font-size: 18; -fx-font-weight: bold;"/>
             </StackPane>
 
-            <Label text="Gestor de Tareas"
-                   wrapText="true"
+            <Label text="Gestor de Tareas" wrapText="true"
                    style="-fx-text-fill: white; -fx-font-size: 30; -fx-font-weight: bold;"/>
 
-            <Label text="Organiza tu día de forma eficiente"
-                   wrapText="true"
+            <Label text="Organiza tu día de forma eficiente" wrapText="true"
                    style="-fx-text-fill: #AAAAAA; -fx-font-size: 15;"/>
         </VBox>
 
         <!-- PANEL DERECHO -->
         <StackPane style="-fx-background-color: #121212;">
-
             <ScrollPane fitToWidth="true"
                         style="-fx-background: #121212; -fx-background-color: #121212;">
 
-                <VBox fx:id="formContainer"
-                      alignment="TOP_CENTER"
-                      spacing="25"
+                <VBox fx:id="formContainer" alignment="TOP_CENTER" spacing="25"
                       style="-fx-background-color: #121212;">
+                    <padding><Insets top="70" right="70" bottom="30" left="70"/></padding>
 
-                    <padding>
-                        <Insets top="70" right="70" bottom="30" left="70"/>
-                    </padding>
+                    <VBox fx:id="contentBox" maxWidth="600" spacing="18" alignment="CENTER_LEFT">
 
-                    <VBox fx:id="contentBox"
-                          maxWidth="600"
-                          spacing="18"
-                          alignment="CENTER_LEFT">
+                        <Label fx:id="titleLabel" text="Crear cuenta"
+                               styleClass="form-title"/>
 
-                        <Label fx:id="titleLabel"
-                               text="Crear cuenta"
-                               style="-fx-text-fill: white; -fx-font-weight: bold;"/>
-
+                        <!-- NOMBRE -->
                         <VBox fx:id="nameBlock" spacing="6">
-                            <Label fx:id="nameLabel"
-                                   text="Nombre"
-                                   style="-fx-text-fill: #CCCCCC;"/>
+                            <Label fx:id="nameLabel" text="Nombre"
+                                   styleClass="form-label"/>
                             <TextField fx:id="nameField"
                                        promptText="Elige tu nombre de usuario"
-                                       prefHeight="55"
-                                       maxWidth="Infinity"
-                                       style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                       prefHeight="55" maxWidth="Infinity"
+                                       styleClass="form-field"/>
                         </VBox>
 
+                        <!-- EMAIL -->
                         <VBox fx:id="emailBlock" spacing="6">
-                            <Label fx:id="emailLabel"
-                                   text="Correo Electrónico"
-                                   style="-fx-text-fill: #CCCCCC;"/>
+                            <Label fx:id="emailLabel" text="Correo Electrónico"
+                                   styleClass="form-label"/>
                             <TextField fx:id="emailField"
                                        promptText="example@email.com"
-                                       prefHeight="55"
-                                       maxWidth="Infinity"
-                                       style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                       prefHeight="55" maxWidth="Infinity"
+                                       styleClass="form-field"/>
                         </VBox>
 
+                        <!-- CONTRASEÑA -->
                         <VBox fx:id="passBlock" spacing="6">
-                            <Label fx:id="passLabel"
-                                   text="Contraseña"
-                                   style="-fx-text-fill: #CCCCCC;"/>
-
+                            <Label fx:id="passLabel" text="Contraseña"
+                                   styleClass="form-label"/>
                             <HBox spacing="8" alignment="CENTER_LEFT">
                                 <StackPane HBox.hgrow="ALWAYS">
                                     <PasswordField fx:id="passField"
                                                    promptText="Escribe tu contraseña"
-                                                   prefHeight="55"
-                                                   maxWidth="Infinity"
-                                                   style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
-
+                                                   prefHeight="55" maxWidth="Infinity"
+                                                   styleClass="form-field"/>
                                     <TextField fx:id="passTextField"
                                                promptText="Escribe tu contraseña"
-                                               prefHeight="55"
-                                               maxWidth="Infinity"
-                                               visible="false"
-                                               managed="false"
-                                               style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                               prefHeight="55" maxWidth="Infinity"
+                                               visible="false" managed="false"
+                                               styleClass="form-field"/>
                                 </StackPane>
-
-                                <Button fx:id="togglePasswordBtn"
-                                        text="👁"
-                                        prefHeight="55"
-                                        prefWidth="55"
-                                        minWidth="55"
-                                        maxWidth="55"
-                                        style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                <Button fx:id="togglePasswordBtn" text="👁"
+                                        prefHeight="55" prefWidth="55"
+                                        minWidth="55" maxWidth="55"
+                                        styleClass="form-btn-secondary"/>
                             </HBox>
                         </VBox>
 
+                        <!-- CONFIRMAR -->
                         <VBox fx:id="confirmBlock" spacing="6">
-                            <Label fx:id="confirmLabel"
-                                   text="Confirmar Contraseña"
-                                   style="-fx-text-fill: #CCCCCC;"/>
-
+                            <Label fx:id="confirmLabel" text="Confirmar Contraseña"
+                                   styleClass="form-label"/>
                             <HBox spacing="8" alignment="CENTER_LEFT">
                                 <StackPane HBox.hgrow="ALWAYS">
                                     <PasswordField fx:id="confirmField"
                                                    promptText="Confirma tu contraseña"
-                                                   prefHeight="55"
-                                                   maxWidth="Infinity"
-                                                   style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
-
+                                                   prefHeight="55" maxWidth="Infinity"
+                                                   styleClass="form-field"/>
                                     <TextField fx:id="confirmTextField"
                                                promptText="Confirma tu contraseña"
-                                               prefHeight="55"
-                                               maxWidth="Infinity"
-                                               visible="false"
-                                               managed="false"
-                                               style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                               prefHeight="55" maxWidth="Infinity"
+                                               visible="false" managed="false"
+                                               styleClass="form-field"/>
                                 </StackPane>
-
-                                <Button fx:id="toggleConfirmBtn"
-                                        text="👁"
-                                        prefHeight="55"
-                                        prefWidth="55"
-                                        minWidth="55"
-                                        maxWidth="55"
-                                        style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 10;"/>
+                                <Button fx:id="toggleConfirmBtn" text="👁"
+                                        prefHeight="55" prefWidth="55"
+                                        minWidth="55" maxWidth="55"
+                                        styleClass="form-btn-secondary"/>
                             </HBox>
                         </VBox>
 
-                        <Button fx:id="registerBtn"
-                                text="Crear Cuenta"
-                                prefHeight="55"
-                                maxWidth="Infinity"
-                                style="-fx-background-color: #6366F1; -fx-text-fill: white; -fx-background-radius: 10; -fx-font-weight: bold;"/>
+                        <!-- BOTÓN -->
+                        <Button fx:id="registerBtn" text="Crear Cuenta"
+                                prefHeight="55" maxWidth="Infinity"
+                                styleClass="form-btn-primary"/>
 
+                        <!-- LINKS -->
                         <VBox fx:id="linksBox" spacing="8" alignment="CENTER">
                             <Label fx:id="loginLink"
                                    text="¿Ya tienes una cuenta? Iniciar sesión"
-                                   style="-fx-text-fill: #6366F1; -fx-font-weight: bold;"/>
+                                   styleClass="form-link-primary"/>
                         </VBox>
+
                     </VBox>
 
                     <Region VBox.vgrow="ALWAYS"/>
 
                     <Label fx:id="footerLabel"
                            text="Copyright © 2026 Gestor de Tareas. Todos los derechos reservados."
-                           style="-fx-text-fill: #666666; -fx-font-size: 12px;"/>
+                           styleClass="form-footer"/>
                 </VBox>
             </ScrollPane>
         </StackPane>
     </SplitPane>
 
     <!-- BOTONES ZOOM -->
-    <HBox alignment="TOP_RIGHT"
-          spacing="10"
-          AnchorPane.topAnchor="10"
-          AnchorPane.rightAnchor="10">
-
-        <Button fx:id="zoomOutBtn"
-                text="🔍−"
-                style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 8;"/>
-
-        <Button fx:id="zoomInBtn"
-                text="🔍+"
-                style="-fx-background-color: #2A2A2A; -fx-text-fill: white; -fx-background-radius: 8;"/>
+    <HBox alignment="TOP_RIGHT" spacing="10"
+          AnchorPane.topAnchor="10" AnchorPane.rightAnchor="10">
+        <Button fx:id="zoomOutBtn" text="🔍−" styleClass="zoom-btn"/>
+        <Button fx:id="zoomInBtn"  text="🔍+" styleClass="zoom-btn"/>
     </HBox>
 
 </AnchorPane>

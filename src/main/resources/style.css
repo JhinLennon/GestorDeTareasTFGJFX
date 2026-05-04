@@ -1,6 +1,150 @@
+/* ── TITLE BAR ── */
+.title-bar {
+    -fx-background-color: #0F0F0F;
+    -fx-pref-height: 36px;
+    -fx-min-height: 36px;
+    -fx-max-height: 36px;
+    -fx-cursor: move;
+}
+
+.title-bar-text {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 13px;
+}
+
+.title-bar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 14px;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-min-width: 46px;
+    -fx-pref-width: 46px;
+}
+
+.title-bar-btn:hover {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+}
+
+.title-bar-btn-close:hover {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
+}
+
+/* ── BOTÓN + CATEGORÍA ── */
+.sidebar-btn-add {
+    -fx-background-color: #374151;
+    -fx-text-fill: #818CF8;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 0 8 2 8;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-min-width: 26px;
+    -fx-pref-width: 26px;
+    -fx-min-height: 22px;
+    -fx-pref-height: 22px;
+}
+
+.sidebar-btn-add:hover {
+    -fx-background-color: #4B5563;
+}
+/* ── LOGIN / REGISTER ── */
+.form-field {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #8A8A8A;
+    -fx-background-radius: 10;
+}
+
+.form-btn-primary {
+    -fx-background-color: #6366F1;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+
+.form-btn-secondary {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+}
+
+.form-label {
+    -fx-text-fill: #CCCCCC;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.form-link-primary {
+    -fx-text-fill: #6366F1;
+    -fx-font-weight: bold;
+}
+
+.form-link-secondary {
+    -fx-text-fill: #888888;
+}
+
+.form-footer {
+    -fx-text-fill: #666666;
+    -fx-font-size: 12px;
+}
+
+.zoom-btn {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+}
+
+.checkbox-label {
+    -fx-text-fill: #AAAAAA;
+}
 .root {
     -fx-font-family: "Consolas";
     -fx-background-color: #121212;
+}
+
+/* ── TITLE BAR ── */
+.title-bar {
+    -fx-background-color: #0F0F0F;
+    -fx-pref-height: 36px;
+    -fx-min-height: 36px;
+    -fx-max-height: 36px;
+    -fx-cursor: move;
+}
+
+.title-bar-text {
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 13px;
+}
+
+.title-bar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #9CA3AF;
+    -fx-font-size: 14px;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-background-radius: 0;
+    -fx-min-width: 46px;
+    -fx-pref-width: 46px;
+}
+
+.title-bar-btn:hover {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+}
+
+.title-bar-btn-close:hover {
+    -fx-background-color: #EF4444;
+    -fx-text-fill: white;
 }
 
 /* ── SIDEBAR ── */
@@ -80,6 +224,25 @@
 .sidebar-btn-danger:hover {
     -fx-background-color: #2A2A2A;
     -fx-text-fill: #EF4444;
+}
+
+.sidebar-btn-add {
+    -fx-background-color: #374151;
+    -fx-text-fill: #818CF8;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 0 8 2 8;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-border-width: 0;
+    -fx-min-width: 26px;
+    -fx-pref-width: 26px;
+    -fx-min-height: 22px;
+    -fx-pref-height: 22px;
+}
+
+.sidebar-btn-add:hover {
+    -fx-background-color: #4B5563;
 }
 
 .categoria-list {
@@ -194,10 +357,6 @@
     -fx-alignment: CENTER_LEFT;
 }
 
-.task-completada .table-cell {
-    -fx-text-fill: #6B7280;
-}
-
 /* ── STATUS BAR ── */
 .status-bar {
     -fx-background-color: #1A1A1A;
@@ -244,4 +403,87 @@
 
 .dialog-pane .button-bar .button:default {
     -fx-background-color: #6366F1;
+}
+
+/* ── LOGIN / REGISTER ── */
+.form-field {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #8A8A8A;
+    -fx-background-radius: 10;
+}
+
+.form-btn-primary {
+    -fx-background-color: #6366F1;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+
+.form-btn-secondary {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+}
+
+.form-label {
+    -fx-text-fill: #CCCCCC;
+}
+
+.form-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.form-link-primary {
+    -fx-text-fill: #6366F1;
+    -fx-font-weight: bold;
+}
+
+.form-link-secondary {
+    -fx-text-fill: #888888;
+}
+
+.form-footer {
+    -fx-text-fill: #666666;
+    -fx-font-size: 12px;
+}
+
+.zoom-btn {
+    -fx-background-color: #2A2A2A;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+}
+
+.checkbox-label {
+    -fx-text-fill: #AAAAAA;
+}
+
+/* ── LISTA DE TARJETAS ── */
+.task-scroll {
+    -fx-background-color: #121212;
+    -fx-border-width: 0;
+}
+
+.task-scroll .viewport {
+    -fx-background-color: #121212;
+}
+
+.task-list {
+    -fx-background-color: #121212;
+    -fx-border-width: 0;
+    -fx-padding: 8 0 8 0;
+}
+
+.task-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.task-list .list-cell:hover {
+    -fx-background-color: transparent;
+}
+
+.task-list .list-cell:selected {
+    -fx-background-color: transparent;
 }
